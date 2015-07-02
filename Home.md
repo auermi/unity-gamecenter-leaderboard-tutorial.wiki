@@ -9,7 +9,7 @@ So Unity has a handy API for iOS Game Center Integration called [Social](http://
 ```c#
 using UnityEngine.SocialPlatforms;
 ```
-With their library you can integrate Game Center Leaderboards, Achievements, Friends Lists, etc. into your Unity application. I am however going to show you how to implement Game Center Leaderboards.
+With their library you can integrate Game Center Leaderboards, Achievements, Friends Lists, etc. into your Unity application. I am going to show you how to implement Game Center Leaderboards.
 
 #### Set Up iTunes Connect
 
@@ -21,11 +21,11 @@ In order to use a leaderboard in Game Center with your iOS application you must 
 
 - Follow the instructions, filling out the both the App ID Description and the Bundle ID fields.
 
-- Navigate back to the iTunes connect dashboard
+- Navigate back to the iTunes connect dashboard.
 
-- Click on the My Apps Icon
+- Click on the My Apps Icon.
 
-- Click on the plus sign in the top right corner and click the “New iOS App dialogue”
+- Click on the plus sign in the top right corner and click the “New iOS App dialogue".
 
 - You will be presented with a form. Fill out all the fields. You should see your BundleID in the dropdown menu here. If not you incorrectly filled out the BundleID form.
 
@@ -41,13 +41,13 @@ In order to use a leaderboard in Game Center with your iOS application you must 
 
 - Let’s set our Score Format type to Integer.
 
-- Leave Score Submission type at “Best Score”
+- Leave Score Submission type at “Best Score”.
 
-- Sort order is “High to Low”
+- Sort order is “High to Low”.
 
 - Leave the “Score Range” field blank.
 
-- Next click on the add language button
+- Next click on the add language button.
 
 - Fill out the form here.
  
@@ -65,14 +65,12 @@ In order to use a leaderboard in Game Center with your iOS application you must 
 
 Open the sample application I have provided you. It’s just a canvas with some buttons and event listeners already set up already for you. We are going to do the Unity social integration ourselves.
 
-Open up the Unity project. The repository is by default on the master branch from where we will be starting our tutorial. 
-
 *If you wish to see the final results enter the following commands. (Make sure you have git installed!)*
 
 ```shell
 cd <your project directory>
 ```
-and 
+*and*
 ```shell
 git checkout final-project
 ```
@@ -81,7 +79,10 @@ git checkout final-project
 ```shell
 git checkout master
 ```
-
+*If at any time you get stuck and wish to reset the tutorial type:*
+```shell
+git reset --hard 202868c
+```
 So the project we are working from has one scene already prepped for us so lets open it up and dive right in to integrating our leaderboard.
 
 Before we start coding the leaderboard into our project lets get a few things set up. 
