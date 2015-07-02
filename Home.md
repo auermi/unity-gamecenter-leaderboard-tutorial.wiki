@@ -4,7 +4,7 @@
 
 #### Introduction
 
-So Unity has a handy API for iOS Game Center Integration called [Social](http://docs.unity3d.com/Manual/net-SocialAPI.html) which you can access via an import:
+Unity has a handy API for iOS Game Center Integration called [Social](http://docs.unity3d.com/Manual/net-SocialAPI.html) which you can access via an import:
 
 ```c#
 using UnityEngine.SocialPlatforms;
