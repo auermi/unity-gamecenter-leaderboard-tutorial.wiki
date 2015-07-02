@@ -88,6 +88,8 @@ Before we start coding the leaderboard into our project lets get a few things se
 
 Navigate to File > Build Settings and in the modal hit player settings. In the inspector window you should see your build settings. Under the *Other Settings* tab fill in the Bundle Identifier with the one we just registered on iTunes Connect. It MUST match this one otherwise we won't be able to access our leaderboard. Also while your at it click on the *Resolution and Presentation* tab and change *Default Orientation* to *Landscape Left*.
 
+Something else you must do is to enable Playground for Game Center on your iOS device so that we can test our app without publishing it. To do this make sure you are plugged in and have Xcode up in running. If you restart your device the option should show up inside the GameCenter settings inside the iOS settings.
+
 ### Scripting our Leaderboard integration
 
 Now we are ready to implement our leaderboard. So in the project pane double click *GameCenterLeaderboard.cs* to open the code file we will be working from. I already have thrown in a bunch of code here to make it easier for us to get up and running with simple score reporting. In the file we have made three imports:
@@ -103,3 +105,54 @@ One for our standard Unity libs, our UI libs for our UI elements, and the Social
 I have also already coded functionality to update the UI text for our app when the slider value is changed.
 
 So here is what we have to code. We want to add Leaderboard integration in our app so we need to implement two things. We need to authenticate our Game Center user, and then report our scores to our leaderboard. We will also be integrating a neat UI View that the Unity Social API gives us by default for the Leaderboard.
+
+#### Game Center Authentication
+Let's get started with Unity's Game Center `Authenticate()` method. We are going to wrap this in our Start method.
+
+```c#
+void Start () {
+    // Authenticate
+    Social.localUser.Authenticate (ProcessAuthentication);
+}
+``` 
+
+We are passing in a callback method `ProcessAuthentication()` which provides error handling for our authentication. Let's include this function below our start method.
+
+```c#
+void ProcessAuthentication (bool success) {
+    if (success) {
+        Debug.Log ("Authenticated, checking achievements");
+    } else {
+	Debug.Log ("Failed to authenticate");
+    }     
+}
+```
+
+#### Report Score to Game Center
+
+Great! So now we can successfully authenticate our app. let's move on to reporting our score with Unity's baked in method `Social.ReportScore()`. We are going to wrap this method call in a function that provides error handling. Below our `ProcessAuthentication()` method type the following.
+
+```c#
+void ReportScore (long score, string leaderboardID) {
+    Debug.Log ("Reporting score " + score + " on leaderboard " + leaderboardID);
+    Social.ReportScore (score, leaderboardID, success => {
+	Debug.Log(success ? "Reported score successfully" : "Failed to report score");
+    });
+}
+```
+
+#### Link our methods to UI Buttons
+
+Ok so now that we have defined our report score method let's call it. We are going to insert it into an event handler for our *sendScoreButton* which has conveniently been set up for you already. 
+
+```c#
+sendScoreButton.GetComponent<Button>().onClick.AddListener(() => { ReportScore(sliderVal, "1"); });
+```
+
+The last thing we need to add is a way to view our scores from within the app. Thankfully, Unity has done all the dirty work to give us a baked in UI View for the leaderboards. Awesome right? And it's only one line to implement! We will be calling the method, `Social.ShowLeaderboardUI()` from our checkScoreBoardButton event listener which has also been set up for you.
+
+```c#
+checkScoreboardButton.GetComponent<Button>().onClick.AddListener(() => { Social.ShowLeaderboardUI(); });
+```
+
+Great! And that is all we are doing with our script here. Simple right? If you understand everything we just did, lets move on to preparing the app to run on our devices. 
